@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude - Anthropic의 AI 어시스턴트</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+    line-height: 1.6;
+    color: #2d2d2d;
+    background: #faf9f6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #d97757 0%, #c15f3c 100%);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+
+  header p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #d97757;
+    border-bottom: 3px solid #d97757;
+    display: inline-block;
+    padding-bottom: 8px;
+  }
+
+  .section p {
+    font-size: 1.1rem;
+    color: #444;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #eee;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  .card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #2d2d2d;
+  }
+
+  .card p {
+    font-size: 1rem;
+    color: #666;
+  }
+
+  .models {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .model-badge {
+    background: #f0ebe3;
+    color: #8b5a2b;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .cta {
+    text-align: center;
+    background: #2d2d2d;
+    color: white;
+    padding: 60px 20px;
+    border-radius: 20px;
+    margin-top: 40px;
+  }
+
+  .cta h2 {
+    color: white;
+    border: none;
+    margin-bottom: 15px;
+  }
+
+  .cta a {
+    display: inline-block;
+    margin-top: 20px;
+    background: #d97757;
+    color: white;
+    padding: 14px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .cta a:hover {
+    background: #c15f3c;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    header p {
+      font-size: 1.05rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Claude</h1>
+  <p>Anthropic이 만든, 안전하고 유용하며 신뢰할 수 있는 AI 어시스턴트</p>
+</header>
+
+<div class="container">
+
+  <div class="section">
+    <h2>Claude란?</h2>
+    <p>
+      Claude는 Anthropic에서 개발한 대화형 AI 모델입니다. 자연스러운 대화, 복잡한 문제 해결,
+      코딩, 글쓰기, 분석 등 다양한 작업을 도와주며, 안전성과 유용성을 최우선으로 설계되었습니다.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>주요 특징</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>자연스러운 대화</h3>
+        <p>사람처럼 자연스럽고 맥락을 이해하는 대화가 가능합니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>코딩 지원</h3>
+        <p>다양한 프로그래밍 언어로 코드 작성, 디버깅, 설명을 지원합니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📝</div>
+        <h3>글쓰기 & 요약</h3>
+        <p>글 작성, 교정, 요약, 번역 등 언어 관련 작업에 강력합니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>깊이 있는 분석</h3>
+        <p>복잡한 문서와 데이터를 분석하고 인사이트를 제공합니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>안전성 중심 설계</h3>
+        <p>Constitutional AI 원칙에 따라 안전하고 윤리적인 답변을 지향합니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>긴 문맥 처리</h3>
+        <p>매우 긴 문서나 대화도 놓치지 않고 이해하고 처리합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Claude 모델 라인업</h2>
+    <p>사용 목적에 맞는 다양한 모델을 제공합니다.</p>
+    <div class="models">
+      <span class="model-badge">Claude Opus</span>
+      <span class="model-badge">Claude Sonnet</span>
+      <span class="model-badge">Claude Haiku</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>지금 Claude를 만나보세요</h2>
+    <p>더 스마트하고 안전한 AI 어시스턴트와 함께 작업을 시작해보세요.</p>
+    <a href="https://claude.ai" target="_blank">Claude 사용해보기</a>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Claude 소개 페이지 · Made with ❤️ for GitHub Pages
+</footer>
+
+</body>
+</html>
